@@ -112,20 +112,17 @@ button {
 
 .portada {
   position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 48%;
+  inset: 0;
   object-fit: cover;
-  object-position: center;
+  object-position: center 47%;
   display: block;
-  border-radius: 0 0 10px 10px;
 }
 
 .oscurecer {
   position: absolute;
   top: 0;
   left: 0;
-  background: linear-gradient(180deg, #0a3e601a, #001b3033 58%, #001b301a);
+  background: linear-gradient(180deg, #071c2b55, #071c2b66 55%, #071c2b26);
 }
 
 .textos-portada {
@@ -247,11 +244,11 @@ h2 {
 }
 
 .cuatro {
-  grid-template-columns: 25% 25% 25% 25%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .tres {
-  grid-template-columns: 33.33% 33.33% 33.33%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .tarjeta img {
@@ -261,6 +258,26 @@ h2 {
   object-position: center;
   display: block;
   border-radius: 8px;
+}
+
+#discover .tarjeta:nth-child(2) img {
+  object-position: 70% center;
+}
+
+.hoteles .tarjeta:first-child img {
+  object-position: 28% center;
+}
+
+.hoteles .tarjeta:nth-child(2) img {
+  object-position: 40% center;
+}
+
+.hoteles .tarjeta:nth-child(3) img {
+  object-position: 30% center;
+}
+
+.hoteles .tarjeta:last-child img {
+  object-position: 72% center;
 }
 
 .tarjeta h3 {
@@ -332,14 +349,35 @@ h2 {
   display: flex;
   align-items: center;
   color: white;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #07547a;
+}
+
+.aplicacion::before,
+.aplicacion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.aplicacion::before {
+  z-index: -2;
   background:
-    linear-gradient(90deg, #07547a 0%, #096e92 43%, #096e9200 72%),
-    url("images/app.jpg") right center / auto 100% no-repeat,
-    #07547a;
+    linear-gradient(270deg, #072c46e8, #07547a85 43%, transparent 64%),
+    url("images/playa.webp") center / cover no-repeat;
+  transform: scaleX(-1);
+}
+
+.aplicacion::after {
+  z-index: -1;
+  background: url("images/mano.webp") right 5% center / auto 150% no-repeat;
 }
 
 .aplicacion div {
-  max-width: 540px;
+  max-width: min(52%, 540px);
 }
 
 .aplicacion h2 {
@@ -358,7 +396,7 @@ h2 {
 
 .columnas-footer {
   display: grid;
-  grid-template-columns: 260px 200px 200px 200px 200px;
+  grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
   gap: 40px;
   padding-bottom: 65px;
 }
@@ -402,7 +440,7 @@ h2 {
   }
 
   .columnas-footer {
-    grid-template-columns: 200px 200px 200px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .inputs {
@@ -431,7 +469,7 @@ h2 {
   header,
   main,
   .columnas-footer {
-    width: calc(100% - 32px);
+    max-width: calc(100% - 32px);
   }
 
   header {
@@ -469,7 +507,7 @@ h2 {
   }
 
   .cuatro {
-    grid-template-columns: 50% 50%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .tres {
@@ -486,15 +524,30 @@ h2 {
 
   .aplicacion {
     padding: 25px;
-    background-position: center, right center;
+  }
+
+  .aplicacion {
+    align-items: flex-start;
+    padding-bottom: 165px;
+  }
+
+  .aplicacion::before {
+    background:
+      linear-gradient(180deg, #072c46ed, #072c461a),
+      url("images/playa.webp") center / cover no-repeat;
+  }
+
+  .aplicacion::after {
+    background-position: right -28px bottom -36px;
+    background-size: auto 225px;
   }
 
   .aplicacion div {
-    max-width: 75%;
+    max-width: 100%;
   }
 
   .columnas-footer {
-    grid-template-columns: 50% 50%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
   }
 
